@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace these placeholders with the two Firebase Authentication UIDs.
+    // Until replaced, no user can access app data (secure by default).
+    function isApprovedUser() {
+      return request.auth != null
+        && request.auth.uid in [
+          "REPLACE_WITH_ALDI_AUTH_UID",
+          "REPLACE_WITH_MIA_AUTH_UID"
+        ];
+    }
+
+    match /messages/{messageId} {
+      allow read: if isApprovedUser();
+      allow create: if isApprovedUser()
+        && request.resource.data.keys().hasOnly(['text', 'uid', 'email', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update, delete: if false;
+    }
+
+    match /calls/{callId} {
+      allow read, create, update, delete: if isApprovedUser();
+      match /{candidateCollection}/{candidateId} {
+        allow read, create: if isApprovedUser()
+          && candidateCollection in ['callerCandidates', 'calleeCandidates'];
+        allow update, delete: if false;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
