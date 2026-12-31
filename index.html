@@ -173,7 +173,7 @@ function controls(label){
   $('cameraBtn').hidden=$('flip').hidden=$('preview').hidden=!call?.stream||!call.video;
   $('videoEmpty').hidden=!!(call?.video&&$('remoteVideo').srcObject);
 }
-const stopTracks=stream=>stream?.getTracks().forEach(t=>t.stop());
+function stopTracks(stream){stream?.getTracks().forEach(t=>t.stop())}
 function cleanup(){
   const c=call;call=null;incoming=null;clearTimeout(expiry);
   clearTimeout(c?.disconnect);clearInterval(c?.renew);
