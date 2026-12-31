@@ -1,13 +1,14 @@
-const CACHE = 'love-connect-v2';
+const CACHE = 'love-connect-v3';
 const assets = ['./', './index.html', './manifest.webmanifest', './icon.svg']
   .map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets)));
+  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(assets.map(url=>new Request(url,{cache:'reload'})))));
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.delete('love-connect-v1'));
+  event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('love-connect-')&&k!==CACHE).map(k=>caches.delete(k)))),self.clients.claim()]));
 });
 
 self.addEventListener('fetch', event => {
