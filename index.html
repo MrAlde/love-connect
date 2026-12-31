@@ -18,7 +18,7 @@
 <section id="loginView" class="hero">
 <div class="eyebrow">Untuk kita berdua</div><h1>Jauh di mata,<br>dekat di <span>hati.</span></h1><p class="sub">Tempat kita bercerita, saling mendengar, dan bertatap muka.</p>
 <div class="card login"><h2>Selamat datang kembali</h2><p class="hint">Masuk dengan akun pribadi kamu.</p>
-<form id="loginForm" method="post"><label class="field"><span>Email</span><input id="email" type="email" autocomplete="username" placeholder="Email kamu" required></label><label class="field"><span>Kata sandi</span><input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi kamu" required></label><button id="login" disabled class="btn primary wide" type="submit">Masuk</button></form><button id="reset" disabled class="btn ghost wide">Atur ulang kata sandi</button><div id="loginStatus" aria-live="polite" class="status" role="status">Memuat layanan login…</div></div>
+<form id="loginForm" method="post"><label class="field"><span>Email</span><input id="email" autocapitalize="none" spellcheck="false" type="email" autocomplete="username" placeholder="Email kamu" required></label><label class="field"><span>Kata sandi</span><input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi LOVE CONNECT" required></label><button id="login" disabled class="btn primary wide" type="submit">Masuk</button></form><button id="reset" disabled class="btn ghost wide">Atur ulang kata sandi</button><div id="loginStatus" aria-live="polite" class="status" role="status">Memuat layanan login…</div></div>
 <p class="foot">Akses khusus dua akun.</p>
 </section>
 <section id="appView" class="hidden">
@@ -72,8 +72,24 @@ $('loginForm').onsubmit=async e=>{
   try{
     await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value);
   }catch(err){
-    loginNote(err.code==='auth/network-request-failed'?'Tidak dapat terhubung. Periksa internet.':
-      err.code==='auth/too-many-requests'?'Terlalu banyak percobaan. Coba lagi nanti.':'Belum bisa masuk. Periksa email dan kata sandi.');
+    const code=/^auth\/[a-z-]{1,60}$/.test(err?.code)?err.code:'';
+    const mismatch='Email atau kata sandi tidak cocok. Gunakan kata sandi LOVE CONNECT atau pilih Atur ulang kata sandi.';
+    const reasons={
+      'auth/invalid-credential':mismatch,
+      'auth/invalid-login-credentials':mismatch,
+      'auth/user-not-found':mismatch,
+      'auth/wrong-password':mismatch,
+      'auth/missing-password':'Masukkan kata sandi LOVE CONNECT.',
+      'auth/invalid-email':'Periksa format alamat email.',
+      'auth/user-disabled':'Akun dinonaktifkan. Hubungi pengelola.',
+      'auth/network-request-failed':'Tidak dapat terhubung. Periksa internet.',
+      'auth/too-many-requests':'Terlalu banyak percobaan. Tunggu sebelum mencoba lagi.',
+      'auth/operation-not-allowed':'Metode masuk belum diaktifkan di Firebase.',
+      'auth/invalid-api-key':'Konfigurasi aplikasi web perlu diperiksa.',
+      'auth/unauthorized-domain':'Domain situs belum diizinkan di Firebase.',
+      'auth/app-not-authorized':'Firebase belum mengizinkan aplikasi ini.'
+    };
+    loginNote(reasons[code]||('Layanan login belum bisa digunakan.'+(code?' ('+code+')':'')));
     busy(false);
   }finally{$('password').value=''}
 };
