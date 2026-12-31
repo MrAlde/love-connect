@@ -1,38 +1,57 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Replace these placeholders with the two Firebase Authentication UIDs.
-    // Until replaced, no user can access app data (secure by default).
-    function isApprovedUser() {
-      return request.auth != null
-        && request.auth.uid in [
-          "REPLACE_WITH_ALDI_AUTH_UID",
-          "REPLACE_WITH_MIA_AUTH_UID"
-        ];
+    function member() {
+      let pair = get(/databases/$(database)/documents/access/pair).data;
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'password'
+        && pair.aldi is string && pair.mia is string && pair.aldi != pair.mia
+        && request.auth.uid in [pair.aldi, pair.mia];
     }
-
+    match /access/pair {
+      allow get: if member();
+    }
     match /messages/{messageId} {
-      allow read: if isApprovedUser();
-      allow create: if isApprovedUser()
-        && request.resource.data.keys().hasOnly(['text', 'uid', 'email', 'createdAt'])
+      allow read: if member();
+      allow create: if member()
+        && request.resource.data.keys().hasOnly(['text', 'uid', 'createdAt'])
         && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 2000;
-      allow update, delete: if false;
     }
-
-    match /calls/{callId} {
-      allow read, create, update, delete: if isApprovedUser();
-      match /{candidateCollection}/{candidateId} {
-        allow read, create: if isApprovedUser()
-          && candidateCollection in ['callerCandidates', 'calleeCandidates'];
-        allow update, delete: if false;
+    match /presence/{uid} {
+      allow get: if member();
+      allow create, update: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at','online'])
+        && request.resource.data.online is bool && request.resource.data.at == request.time;
+    }
+    match /rooms/current {
+      function offer() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['id','caller','video','offer','at'])
+          && d.id is string && d.id.size() == 36
+          && d.caller == request.auth.uid && d.video is bool
+          && d.offer is string && d.offer.size() <= 100000 && d.at == request.time;
       }
-    }
-
-    match /{document=**} {
-      allow read, write: if false;
+      function expired() {
+        return request.time >= resource.data.at + duration.value(
+          ('answer' in resource.data) ? 125 : 45, 's');
+      }
+      function answer() {
+        let d = request.resource.data;
+        return !('answer' in resource.data) && resource.data.caller != request.auth.uid
+          && d.diff(resource.data).affectedKeys().hasOnly(['answer','at'])
+          && d.answer is string && d.answer.size() <= 100000 && d.at == request.time;
+      }
+      function refresh() {
+        return 'answer' in resource.data && request.auth.uid == resource.data.caller
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['at'])
+          && request.resource.data.at == request.time;
+      }
+      allow get, delete: if member();
+      allow create: if member() && offer();
+      allow update: if member() && ((expired() && offer()) || (!expired() && (answer() || refresh())));
     }
   }
 }

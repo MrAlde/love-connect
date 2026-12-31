@@ -15,6 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify chat and WebRTC with mock Firebase
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          CHROME_BIN="$(command -v google-chrome)" node tests/smoke.cjs
       - uses: actions/configure-pages@v5
       - name: Stage public files
         run: |

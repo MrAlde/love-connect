@@ -1,23 +1,12 @@
-# Firebase setup checklist for LOVE CONNECT
+# Firebase untuk LOVE CONNECT
 
-Firebase project: `love-connect-a298f`
+Proyek web love-connect-a298f. Gunakan paket Spark dan database (default) dalam mode produksi.
 
-## 1. Web app config
-The Firebase web app was registered in Firebase Console. The web SDK config still needs to be copied into the app. The project ID and auth domain alone are not enough: the API key, messaging sender ID and app ID must match the registered web app. Never share a Service Account key.
+1. Aktifkan Email/Password, matikan Enable create (sign-up) di Authentication > Settings > User actions.
+2. Admin membuat dua pengguna di Authentication > Users. Pemilik akun dapat mengatur ulang kata sandi melalui email dari halaman masuk.
+3. Terapkan firestore.rules melalui tab Rules. Aturan menolak akses jika dokumen pasangan belum ada.
+4. Admin saja yang dapat membuat dokumen access/pair dari konsol Firestore. Isikan dua field string aldi dan mia dengan UID masing-masing dari Authentication. Jangan tulis UID atau email di GitHub.
+5. Uji login kedua akun, tolak akses tanpa login dan akun di luar pasangan. Status kehadiran adalah perkiraan dengan interval 40 detik.
+6. Periksa panggilan dua arah di perangkat nyata. Koneksi di NAT ketat bisa gagal sampai tersedia layanan TURN dengan kredensial singkat dari server tepercaya.
 
-## 2. Authentication
-- Enable Authentication > Sign-in method > Email/Password.
-- Create the two user accounts manually from Authentication > Users.
-- Do not add a public sign-up form to the client.
-- Record each user's UID. Do not use email addresses as a substitute for UIDs in Firestore rules.
-
-## 3. Firestore
-- Create a Cloud Firestore database.
-- Deploy `firestore.rules` from this repository using Firebase CLI (`firebase deploy --only firestore:rules`) or paste the same rules into Firestore > Rules.
-- Before publishing the rules, replace `REPLACE_WITH_ALDI_AUTH_UID` and `REPLACE_WITH_MIA_AUTH_UID` with the exact UIDs from Authentication > Users. Until then, access is intentionally denied.
-
-## 4. WebRTC
-The first UI scaffold uses a public STUN server only. That is not sufficient to promise reliable LDR calls. Add a TURN provider and use short-lived TURN credentials; never put a permanent TURN secret in public frontend code. For a production implementation, issue ephemeral credentials through a trusted server.
-
-## 5. Hosting
-GitHub Pages workflow is in `.github/workflows/pages.yml`. In repository Settings > Pages, select GitHub Actions as the build/deployment source.
+Workflow Pages hanya menerbitkan berkas situs. Perubahan aturan di GitHub tidak otomatis mengubah aturan di Firebase.
