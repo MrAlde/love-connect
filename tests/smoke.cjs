@@ -28,7 +28,7 @@ const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('ass
  }
  const [a,b]=pages;
  for(const p of pages)await p.click('[data-tab="chat"]');
- await a.fill('#messageInput','hai <b>');await a.click('#messageForm button');await b.getByText('hai <b>').waitFor();console.log('chat OK');
+ await a.fill('#messageInput','hai <b>');await a.click('#messageForm button[type="submit"]');await b.getByText('hai <b>').waitFor();console.log('chat OK');
  await a.click('[data-tab="call"]');
  for(const mode of ['audioCall','startCall']){
   await a.click('#'+mode);await b.click('#answerCall');
