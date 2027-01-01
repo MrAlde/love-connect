@@ -38,11 +38,44 @@ body{background:radial-gradient(ellipse at 15% 0,#49273d 0,transparent 45%),radi
 .hero{max-width:780px}.hero h1{font-size:clamp(48px,8vw,86px)}.login{border-radius:32px;padding:32px;max-width:440px}.login .primary{border-radius:999px}.field input{border-radius:16px}
 .appgrid{grid-template-columns:245px minmax(0,1fr);gap:22px}.side{min-height:unset;align-self:start;padding:22px}.profile{flex-wrap:wrap}.avatar{width:64px;height:64px;font-family:Georgia,serif;font-size:30px}.nav{margin-top:18px}.navitem{border:1px solid transparent;padding:15px}.navitem.active{background:linear-gradient(110deg,#61364e,#342231);border-color:#82546b}.main{padding:22px;min-height:unset}.mainhead{padding:4px 4px 12px}.mainhead h2{font-family:Georgia,serif;font-weight:400;font-size:30px}.video{min-height:490px;aspect-ratio:16/10}.videoempty{z-index:1}.videoempty strong{font-family:Georgia,serif;font-size:25px;font-weight:400}.controls .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}.controls .btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.controls .btn[hidden]{display:none}.chatbox{height:clamp(380px,65vh,680px);border:1px solid #503343;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#382332,#171019 65%)}.chatintro{padding:14px 16px;border-bottom:1px solid #503343;display:flex;align-items:center;gap:12px}.chatintro .avatar{width:40px;height:40px;font-size:20px}.chatintro strong{display:block}.messages{padding:20px;gap:14px;scrollbar-width:thin;scrollbar-color:#70465d transparent}.bubble{border-radius:18px 18px 18px 5px;background:#382737;border:1px solid #52364b;padding:12px 15px;box-shadow:0 3px 10px #0002}.bubble.mine{border-radius:18px 18px 5px 18px;background:linear-gradient(135deg,#82516b,#63394f);border-color:#a36b85}.bubble small{text-align:right;margin-top:6px}.sendrow{padding:12px;background:#21151f;align-items:center}.sendrow input{border-radius:999px;padding:13px 16px}.sendrow .btn{border-radius:999px}.loveSend{border:1px solid #795063;background:#392331;color:#f1b8cc;border-radius:50%;width:44px;height:44px;font-size:22px;flex-shrink:0}.chatnote{text-align:center;color:#ad8d9f;font-size:11px;padding:8px}.edition{font-size:10px;letter-spacing:.18em;color:#d4b48c;text-transform:uppercase}
 @media(max-width:760px){.shell{padding:10px}.appgrid{grid-template-columns:1fr;gap:10px}.side{padding:12px;grid-template-columns:1fr auto}.profile{flex-wrap:nowrap}.avatar{width:42px;height:42px;font-size:20px}.nav{margin-top:0}.navitem{padding:12px 5px}.main{padding:12px}.mainhead h2{font-size:24px}.video{min-height:44svh;aspect-ratio:auto}.chatbox{height:57svh;border-radius:18px}.messages{padding:12px}.bubble{max-width:88%}.sendrow{gap:6px;padding:8px}.sendrow .btn{padding:12px}.loveSend{width:38px;height:38px}.login{padding:24px}.controls .btn{padding:12px}.controls .btn svg{width:17px;height:17px}}
+
+/* Keep the same media elements mounted when switching to messages. */
+.video{width:100%;min-height:0;min-width:0;aspect-ratio:16/10}
+.videoempty p{margin:6px auto 0}
+#callTab.live .videoempty .heart{display:grid;place-items:center;margin:0 auto 18px;width:96px;height:96px;font:46px Georgia,serif;color:#ffeaf0;border-radius:50%;background:linear-gradient(135deg,#a9627b,#4a253f);box-shadow:0 0 0 9px #ecafc512,0 0 0 19px #ecafc508}
+#callTab.live .videoempty{padding-bottom:44px}
+#expandCall{display:none}
+#callTab.compact{display:grid;grid-template-columns:146px minmax(0,1fr);gap:8px 16px;background:#301d2c;border:1px solid #684157;border-radius:20px;margin-bottom:14px;padding:10px;align-items:center}
+.compact .mainhead{grid-column:2;margin:0;padding:0;gap:6px}
+.compact .mainhead>div:first-child,.compact .notice,.compact .local,.compact #flip,.compact .videoempty strong,.compact .videoempty p,.compact+#chatTab .mainhead{display:none}
+.compact .mainhead>div:last-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.compact .pill{border:none;padding:0}
+.compact #expandCall{display:block;color:#ffd8e7;font-size:13px;background:transparent;border:none;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.compact .video{grid-area:1/1/3/2;aspect-ratio:auto;height:100%;min-height:96px;border-radius:13px}
+#callTab.compact .videoempty{padding:0}
+#callTab.compact .videoempty .heart{width:48px;height:48px;font-size:24px;margin:0;animation:none}
+.compact .controls{grid-column:2;justify-content:flex-start;gap:6px;padding:0;margin:0}
+.compact .controls .btn{font-size:13px;min-height:40px;padding:8px 14px}
+#unread{display:inline-block;min-width:21px;margin-left:6px;background:#ffc8d9;color:#3e1c31;font-size:12px;font-weight:700;text-align:center;padding:2px 6px;border-radius:24px}
+.history{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.messages{position:relative;overflow-anchor:none;overscroll-behavior:contain}
+.bubble{flex:none}
+#jumpLatest{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);border:1px solid #ad7087;background:#49263d;box-shadow:0 3px 16px #11091199;color:#ffe2ec;border-radius:20px;font-size:13px;padding:9px 16px;white-space:nowrap}
+@media(max-width:760px){
+ .video{aspect-ratio:auto;min-height:clamp(240px,41svh,430px)}
+ #callTab.compact{grid-template-columns:29% minmax(0,1fr);gap:6px 10px;padding:8px;border-radius:16px;margin-bottom:10px}
+ .compact .video{min-height:88px}
+ .compact .controls .btn{min-height:36px;font-size:12px;padding:6px 10px}
+ .compact .mainhead>div:last-child{gap:4px}
+ .compact #expandCall,.compact #callTimer{font-size:12px}
+ .compact+#chatTab .chatbox{height:clamp(270px,49dvh,550px)}
+ .compact+#chatTab .chatintro{padding:8px 12px}
+}
 </style>
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">♡</div><div><strong>LOVE CONNECT</strong><small>Selalu dekat, meski berjauhan.</small><div class="edition">Romantic Luxury · V2.1</div></div></div><div class="pill">Ruang pribadi</div></header>
+<header class="top"><div class="brand"><div class="mark">♡</div><div><strong>LOVE CONNECT</strong><small>Selalu dekat, meski berjauhan.</small><div class="edition">Romantic Luxury · V2.2</div></div></div><div class="pill">Ruang pribadi</div></header>
 <section id="loginView" class="hero">
 <div class="eyebrow">Untuk kita berdua</div><h1>Jauh di mata,<br>dekat di <span>hati.</span></h1><p class="sub">Tempat kita bercerita, saling mendengar, dan bertatap muka.</p>
 <div class="card login"><h2>Selamat datang kembali</h2><p class="hint">Masuk dengan akun pribadi kamu.</p>
@@ -52,15 +85,15 @@ body{background:radial-gradient(ellipse at 15% 0,#49273d 0,transparent 45%),radi
 <section id="appView" class="hidden">
 <div class="appgrid">
 <aside class="card side"><div class="profile"><div class="avatar" id="userAvatar">♡</div><div><strong id="userEmail">Connected</strong><small><span class="dot on"></span>Sudah masuk</small></div></div>
-<div class="nav"><button class="navitem active" data-tab="call">♡ &nbsp; Panggilan</button><button class="navitem" data-tab="chat">▤ &nbsp; Pesan</button></div>
+<div class="nav"><button class="navitem active" data-tab="call">♡ &nbsp; Panggilan</button><button class="navitem" data-tab="chat">▤ &nbsp; Pesan<span id="unread" aria-live="polite" hidden></span></button></div>
 <div class="connection"><div><span class="dot" id="partnerDot"></span><span id="partnerStatus">Memeriksa koneksi…</span></div><p class="small">Status diperbarui selama aplikasi terbuka.</p></div>
 <button id="logoutBtn" class="btn ghost wide" style="margin-top:18px">Keluar</button></aside>
 <main class="card main"><div id="info" role="status"></div>
-<div id="callTab"><div class="mainhead"><div><h2>Waktu berdua</h2><div class="small">Pastikan kalian berdua membuka aplikasi.</div></div><div><span class="pill" id="callState">Siap</span><div id="callTimer" hidden></div></div></div>
-<div class="video"><div class="remote"><video id="remoteVideo" autoplay playsinline></video></div><div class="videoempty" id="videoEmpty"><div class="heart">♡</div><strong>Ada cerita apa hari ini?</strong><p class="small">Pilih panggilan video atau suara.</p></div><div class="local" id="preview" hidden><video id="localVideo" autoplay muted playsinline></video></div></div>
+<div id="callTab"><div class="mainhead"><div><h2>Waktu berdua</h2><div class="small">Pastikan kalian berdua membuka aplikasi.</div></div><button type="button" id="expandCall">Buka panggilan ↗</button><div><span class="pill" id="callState">Siap</span><div id="callTimer" hidden></div></div></div>
+<div class="video"><div class="remote"><video id="remoteVideo" autoplay playsinline></video></div><div class="videoempty" id="videoEmpty"><div id="callAvatar" class="heart" aria-hidden="true">♡</div><strong id="callTitle">Ada cerita apa hari ini?</strong><p id="callHint" class="small">Pilih panggilan video atau suara.</p></div><div class="local" id="preview" hidden><video id="localVideo" autoplay muted playsinline></video></div></div>
 <div class="controls"><button id="startCall" class="btn primary">▣ Video</button><button id="audioCall" class="btn secondary">☎ Suara</button><button id="answerCall" class="btn secondary" hidden>Terima</button><button id="muteBtn" class="btn secondary" hidden>Bisukan</button><button id="cameraBtn" class="btn secondary" hidden>Matikan kamera</button><button id="flip" class="btn secondary" hidden>Balik kamera</button><button id="play" class="btn secondary" hidden>Putar suara</button><button id="endCall" class="btn danger" hidden>Akhiri</button></div>
 <div class="notice">Panggilan masuk hanya saat aplikasi aktif. Beberapa jaringan memerlukan server TURN yang belum tersedia.</div></div>
-<div id="chatTab" class="hidden"><div class="mainhead"><div><h2>Pesan kita</h2><div class="small">100 pesan terbaru</div></div><span class="pill">Chat</span></div><div class="chatbox"><div class="chatintro"><div class="avatar" id="chatAvatar">♡</div><div><strong id="chatPartner">Pasanganmu</strong><div class="small" id="chatPresence">Ruang pesan berdua</div></div></div><div class="messages" id="messages"><div class="small">Memuat pesan…</div></div><form class="sendrow" id="messageForm"><button type="button" class="loveSend" id="loveSend" aria-label="Tulis pesan hati">♡</button><input id="messageInput" maxlength="2000" placeholder="Tulis pesan…" autocomplete="off"><button class="btn primary" type="submit">Kirim</button></form></div></div>
+<div id="chatTab" class="hidden"><div class="mainhead"><div><h2>Pesan kita</h2><div class="small">100 pesan terbaru</div></div><span class="pill">Chat</span></div><div class="chatbox"><div class="chatintro"><div class="avatar" id="chatAvatar">♡</div><div><strong id="chatPartner">Pasanganmu</strong><div class="small" id="chatPresence">Ruang pesan berdua</div></div></div><div class="history"><div class="messages" id="messages"><div class="small">Memuat pesan…</div></div><button type="button" id="jumpLatest" hidden>Pesan terbaru ↓</button></div><form class="sendrow" id="messageForm"><button type="button" class="loveSend" id="loveSend" aria-label="Tulis pesan hati">♡</button><input id="messageInput" aria-label="Tulis pesan" maxlength="2000" placeholder="Tulis pesan…" autocomplete="off"><button class="btn primary" type="submit">Kirim</button></form></div></div>
 </main></div></section>
 </div>
 <script type="module">
@@ -86,11 +119,70 @@ const busy=value=>{$('login').disabled=$('reset').disabled=value};
 const room=doc(db,'rooms','current'), pair=doc(db,'access','pair');
 let session=null, call=null, incoming=null, expiry;
 let connectedAt=0;
-function tab(name){
-  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
-  $('callTab').hidden=name!=='call';
-  $('chatTab').classList.toggle('hidden',name!=='chat');
+let currentTab='call';
+function layoutCall(){
+  const active=!!(call||incoming),compact=currentTab==='chat'&&active;
+  $('callTab').hidden=currentTab!=='call'&&!active;
+  $('callTab').classList.toggle('live',active);
+  $('callTab').classList.toggle('compact',compact);
+}
+function atLatest(){
+  const box=$('messages');
+  return box.scrollHeight-box.clientHeight-box.scrollTop<36;
+}
+function updateBadge(){
+  const bottom=currentTab==='chat'&&atLatest();
+  if(bottom&&session&&!document.hidden)session.unread=0;
+  const n=session?.unread||0;
+  $('unread').hidden=!n;
+  say('unread',n>99?'99+':n?String(n):'');
+  $('jumpLatest').hidden=bottom||currentTab!=='chat';
+  say('jumpLatest',n?n+' pesan baru ↓':'Pesan terbaru ↓');
+}
+function latest(){
   $('messages').scrollTop=$('messages').scrollHeight;
+  updateBadge();
+}
+$('jumpLatest').onclick=latest;
+$('messages').addEventListener('scroll',updateBadge);
+document.addEventListener('visibilitychange',updateBadge);
+function tab(name){
+  const previous=currentTab;
+  currentTab=name;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  $('chatTab').classList.toggle('hidden',name!=='chat');
+  layoutCall();
+  if(name==='chat'&&previous!==name)latest();
+  else updateBadge();
+}
+$('expandCall').onclick=()=>tab('call');
+function renderMessages(s,snap){
+  if(session!==s)return;
+  const box=$('messages'),follow=currentTab==='chat'&&atLatest();
+  const top=box.scrollTop;
+  const anchor=!follow&&currentTab==='chat'&&Array.from(box.children).find(el=>el.offsetTop+el.offsetHeight>top);
+  const offset=anchor?anchor.offsetTop-top:0;
+  const fragment=document.createDocumentFragment(),ids=new Set();
+  if(snap.empty)fragment.append('Belum ada pesan. Sapa pasanganmu dulu.');
+  snap.forEach(d=>{
+    const m=d.data(),mine=m.uid===s.uid,b=document.createElement('div'),time=document.createElement('small');
+    ids.add(d.id);
+    if(!mine&&s.messageIds&&!s.messageIds.has(d.id))s.unread++;
+    b.dataset.id=d.id;
+    b.className='bubble'+(mine?' mine':'');b.textContent=m.text;
+    time.textContent=m.createdAt?.toDate().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})||'Mengirim…';
+    b.append(time);fragment.append(b);
+  });
+  if(!snap.metadata.fromCache||s.messageIds)s.messageIds=ids;
+  box.replaceChildren(fragment);
+  if(follow)latest();
+  else{
+    if(anchor){
+      const restored=Array.from(box.children).find(el=>el.dataset.id===anchor.dataset.id);
+      box.scrollTop=restored?restored.offsetTop-offset:top;
+    }
+    updateBadge();
+  }
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
@@ -151,7 +243,7 @@ onAuthStateChanged(auth,async user=>{
     if(auth.currentUser!==user)return;
     if(!members?.aldi||!members.mia||members.aldi===members.mia||![members.aldi,members.mia].includes(user.uid))throw Error();
     const first=members.aldi===user.uid;
-    const s=session={uid:user.uid,partner:first?members.mia:members.aldi,stop:[],presence:doc(db,'presence',user.uid)};
+    const s=session={uid:user.uid,partner:first?members.mia:members.aldi,stop:[],unread:0,presence:doc(db,'presence',user.uid)};
     const fail=err=>{
       if(session!==s)return;
       if(err.code==='permission-denied'){clearSession();signOut(auth);loginNote('Akses ruang belum diizinkan.')}
@@ -182,17 +274,7 @@ onAuthStateChanged(auth,async user=>{
       if(session!==s)return;
       last=d.data()?.online?d.data().at?.toMillis()||0:0;presence();
     },fail));
-    s.stop.push(onSnapshot(query(collection(db,'messages'),orderBy('createdAt'),limitToLast(100)),snap=>{
-      if(session!==s)return;
-      const box=$('messages');box.replaceChildren();
-      if(snap.empty)box.textContent='Belum ada pesan. Sapa pasanganmu dulu.';
-      snap.forEach(d=>{
-        const m=d.data(),b=document.createElement('div'),time=document.createElement('small');
-        b.className='bubble'+(m.uid===s.uid?' mine':'');b.textContent=m.text;
-        time.textContent=m.createdAt?.toDate().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})||'Mengirim…';
-        b.append(time);box.append(b);
-      });box.scrollTop=box.scrollHeight;
-    },fail));
+    s.stop.push(onSnapshot(query(collection(db,'messages'),orderBy('createdAt'),limitToLast(100)),{includeMetadataChanges:true},snap=>renderMessages(s,snap),fail));
     s.stop.push(onSnapshot(room,{includeMetadataChanges:true},d=>{
       if(session===s&&!d.metadata.fromCache&&!d.metadata.hasPendingWrites)syncCall(s,d.data());
     },fail));
@@ -204,7 +286,7 @@ $('loveSend').onclick=()=>{const f=$('messageInput');f.value=(f.value+' ♡').tr
 $('messageForm').onsubmit=async e=>{
   e.preventDefault();const s=session,field=$('messageInput'),text=field.value.trim();
   if(!s||!text)return;
-  field.value='';info('');
+  field.value='';info('');latest();
   try{await addDoc(collection(db,'messages'),{uid:s.uid,text,createdAt:serverTimestamp()})}
   catch{if(session===s){if(!field.value)field.value=text;info('Pesan gagal dikirim.')}}
 };
@@ -216,6 +298,13 @@ function controls(label){
   if(label==='Siap')connectedAt=0;
   updateCallTimer();
   say('callState',label);
+  const who=$('chatPartner').textContent;
+  const mode=(incoming||call)?.video?'video':'suara';
+  const active=!!(call||incoming);
+  say('callAvatar',active?who[0]:'♡');
+  say('callTitle',incoming?who+' menelepon':call?who:'Ada cerita apa hari ini?');
+  say('callHint',incoming?'Panggilan '+mode+' masuk':call?'Panggilan '+mode+' · '+label:'Pilih panggilan video atau suara.');
+  layoutCall();
   $('startCall').hidden=$('audioCall').hidden=!!(call||incoming);
   $('answerCall').hidden=!incoming;
   $('endCall').hidden=!call&&!incoming;
@@ -259,7 +348,11 @@ async function syncCall(s,d){
   const remaining=45000-(Date.now()-d.at.toMillis());
   if(remaining<1)return;
   incoming=d;tab('call');controls(d.video?'Video masuk':'Telepon masuk');
-  info('Pasanganmu menelepon.');deadline(Math.min(remaining,45000));
+  info('');deadline(Math.min(remaining,45000));
+  if(!document.hidden){
+    $('messageInput').blur();
+    $('answerCall').scrollIntoView({block:'nearest'});
+  }
   if(!document.hidden)navigator.vibrate?.([200,150,200]);
 }
 // Include the gathered candidates in one SDP so early ICE events cannot be lost.

@@ -1,4 +1,4 @@
-const CACHE = 'love-connect-v3';
+const CACHE = 'love-connect-v4';
 const assets = ['./', './index.html', './manifest.webmanifest', './icon.svg']
   .map(path => new URL(path, self.registration.scope).href);
 

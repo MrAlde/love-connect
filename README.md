@@ -2,6 +2,10 @@
 
 Aplikasi komunikasi dua akun di GitHub Pages. Login Firebase Email/Password hanya berlangsung selama halaman terbuka. Firebase menyimpan 100 pesan terbaru yang ditampilkan dan pesan lama tetap berada di Firestore. Pesan tidak menggunakan enkripsi ujung ke ujung. Panggilan memakai WebRTC dengan STUN dan sinyal Firestore saat aplikasi aktif. TURN belum terpasang.
 
+## Panggilan dan chat
+
+Saat menelepon, pilih **Pesan** untuk melihat tampilan ringkas dan mengobrol. Tekan **Buka panggilan** untuk kembali ke layar panggilan. Angka pada tab Pesan menghitung pesan baru selama sesi ini. Saat membaca riwayat, gunakan tombol panah ke bawah untuk menuju pesan terbaru.
+
 ## Penyiapan
 
 Lihat [pengaturan Firebase](FIREBASE_SETUP.md). Jangan menyimpan sandi, data akun, kunci privat atau rahasia TURN di repository.

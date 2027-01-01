@@ -9,7 +9,7 @@ const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('ass
  serverTimestamp=()=>Date.now(),onAuthStateChanged=(a,f)=>{a.cb=f;f(null)},
  signInWithEmailAndPassword=async(a,email)=>{await a.cb(a.currentUser={uid:email[0]})},signOut=async a=>a.cb(a.currentUser=null),
  storeData={},watch={}, wrap=d=>({metadata:{},data:()=>d?{...d,at:{toMillis:()=>d.at},createdAt:{toDate:()=>new Date(d.createdAt)}}:null}),
- expose=(k,d)=>{storeData[k]=d; if(k.startsWith('messages/'))k='messages';const all=Object.keys(storeData).filter(k=>k.startsWith('messages/'));watch[k]?.(k==='messages'?{empty:!all.length,forEach:cb=>all.forEach(k=>cb(wrap(storeData[k])))}:wrap(d))},
+ expose=(k,d)=>{storeData[k]=d; if(k.startsWith('messages/'))k='messages';const all=Object.keys(storeData).filter(k=>k.startsWith('messages/'));watch[k]?.(k==='messages'?{metadata:{fromCache:false},empty:!all.length,forEach:cb=>all.slice(-100).forEach(k=>cb({...wrap(storeData[k]),id:k}))}:wrap(d))},
  onSnapshot=(k,...args)=>{watch[k]=args.find(x=>typeof x==='function');expose(k,storeData[k]);return ()=>delete watch[k]},
  getDocFromServer=async k=>wrap(storeData[k]),addDoc=(k,d)=>writeDoc(k+'/'+Date.now(),d),setDoc=(k,d)=>writeDoc(k,d),
  runTransaction=async(db,cb)=>{let task;await cb({get:getDocFromServer,set:(k,d)=>task=[k,d],delete:k=>task=[k,null],update:(k,d)=>task=[k,{...storeData[k],...d}]});if(task)await writeDoc(...task)};
@@ -29,13 +29,47 @@ const {chromium}=require('playwright-core'),fs=require('fs'),assert=require('ass
  const [a,b]=pages;
  for(const p of pages)await p.click('[data-tab="chat"]');
  await a.fill('#messageInput','hai <b>');await a.click('#messageForm button[type="submit"]');await b.getByText('hai <b>').waitFor();console.log('chat OK');
+ await a.evaluate(()=>{
+  for(let i=0;i<100;i++)window.expose('messages/history'+i,{uid:'b',text:'pesan '+i,createdAt:Date.now()});
+  document.querySelector('#messages').scrollTop=600;
+ });
+ const reading=()=>a.evaluate(()=>{
+   const box=document.querySelector('#messages');
+   const el=[...box.children].find(n=>n.offsetTop+n.offsetHeight>box.scrollTop);
+   return [el.dataset.id,Math.round(el.offsetTop-box.scrollTop)];
+ });
+ const anchor=await reading();
+ await b.fill('#messageInput','pesan baru');await b.click('#messageForm button[type="submit"]');
+ await a.waitForSelector('#jumpLatest');await a.getByText('pesan baru',{exact:false}).first().waitFor();
+ assert.deepEqual(await reading(),anchor);
+ await a.click('#jumpLatest');await a.waitForSelector('#jumpLatest',{state:'hidden'});
+ console.log('chat scroll anchor OK');
  await a.click('[data-tab="call"]');
  for(const mode of ['audioCall','startCall']){
-  await a.click('#'+mode);await b.click('#answerCall');
+  await a.click('#'+mode);await b.waitForSelector('#answerCall');
+  assert.equal(await b.innerText('#callTitle'),'Aldi menelepon');
+  await b.click('#answerCall');
   await Promise.all(pages.map(p=>p.getByText('Tersambung',{exact:true}).waitFor()));
   await a.click('#muteBtn');assert.equal(await a.innerText('#muteBtn'),'Buka mikrofon');
   if(mode==='startCall'){await b.click('#cameraBtn');await a.waitForFunction(()=>document.getElementById('remoteVideo').videoWidth>0)}
-  await b.click('#endCall');await a.waitForSelector('#startCall');assert(await a.evaluate(()=>document.getElementById('localVideo').srcObject===null));console.log(mode,'OK')
+  await b.click('[data-tab="chat"]');
+  await b.waitForSelector('#callTab.compact');
+  await b.fill('#messageInput','halo '+mode);await b.click('#messageForm button[type="submit"]');
+  await a.waitForSelector('#unread');assert.equal(await a.innerText('#unread'),'1');
+  await a.click('[data-tab="chat"]');
+  assert(!await a.isVisible('#unread'));
+  for(const p of pages){
+    await p.waitForSelector('#callTab.compact #muteBtn');
+    assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+    if(mode==='startCall')await p.waitForFunction(()=>{
+     const v=document.getElementById('remoteVideo');
+     return v.videoWidth>0&&!v.paused&&v.offsetWidth>0&&v.offsetHeight>0;
+    });
+  }
+  await a.click('#muteBtn');assert.equal(await a.innerText('#muteBtn'),'Bisukan');
+  await a.click('#expandCall');assert(await a.isVisible('#callTab:not(.compact)'));
+  await b.click('#endCall');await b.waitForSelector('#callTab',{state:'hidden'});
+  assert(await b.isVisible('#chatTab'));await b.click('[data-tab="call"]');await a.waitForSelector('#startCall');assert(await a.evaluate(()=>document.getElementById('localVideo').srcObject===null));console.log(mode,'OK')
  }
  await b.click('#audioCall');await a.waitForSelector('#answerCall');await a.click('#endCall');await b.waitForSelector('#audioCall');console.log('reject OK');
  await a.click('#logoutBtn');await a.waitForSelector('#login');assert.equal(errors.length,0);console.log('logout OK');
