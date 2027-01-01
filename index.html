@@ -85,6 +85,7 @@ const loginNote=v=>say('loginStatus',v);
 const busy=value=>{$('login').disabled=$('reset').disabled=value};
 const room=doc(db,'rooms','current'), pair=doc(db,'access','pair');
 let session=null, call=null, incoming=null, expiry;
+let connectedAt=0;
 function tab(name){
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
   $('callTab').hidden=name!=='call';
@@ -208,7 +209,6 @@ $('messageForm').onsubmit=async e=>{
   catch{if(session===s){if(!field.value)field.value=text;info('Pesan gagal dikirim.')}}
 };
 
-let connectedAt=0;
 function updateCallTimer(){const el=$('callTimer');el.hidden=!connectedAt;if(connectedAt){const sec=Math.floor((Date.now()-connectedAt)/1000);el.textContent=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':')}}
 setInterval(updateCallTimer,1000);
 function controls(label){
